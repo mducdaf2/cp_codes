@@ -29,15 +29,15 @@ void preCal() {
 	}
 }
 
-bool isSquare(long long n) {
-	long long y = sqrtl(n);
+bool isSquare(int n) {
+	int y = sqrtl(n);
 	return y * y == n;
 }
 
 void solve() {
-	long long n; cin >> n;
-	long long r = n; 
-	long long s = 1;
+	int n; cin >> n;
+	int r = n; 
+	int s = 1;
 	for (int p : primes) {
 		if (1LL * p * p > r) break;
 		int e = 0;
@@ -49,12 +49,12 @@ void solve() {
 	}
 	if (r != 1 && !isSquare(r)) s *= r;
 	// cout << "s = " << s << '\n';
-	long long m = n / s;
+	int m = n / s;
 	m = sqrt(m);
 	if (m < 2) {
 		cout << "0 0\n";
 	} else {
-		cout << s * s * m * m << " " << s * s * m * m * 4 << "\n";
+		cout << (long long)s * s * m * m << " " << (long long)s * s * m * m * 4 << "\n";
 	}
 
 }
